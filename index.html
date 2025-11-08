@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HCE Esquadrias | Precisão que Transforma Ambientes</title>
+    <link rel="icon" href="https://i.imgur.com/spMimAM.png" type="image/png">
+    
+    <!-- PERFORMANCE: Preload critical above-the-fold images -->
+    <link rel="preload" fetchpriority="high" as="image" href="https://picsum.photos/seed/hero-new/600/900?format=webp&quality=70" type="image/webp">
+    <link rel="preload" fetchpriority="high" as="image" href="https://picsum.photos/seed/about/1280/600?format=webp&quality=70" type="image/webp">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Slick Carousel for Sliders -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0f172a', // Slate 900
+            'accent': '#22d3ee', // Cyan 400
+            'accent-dark': '#06b6d4', // Cyan 500
+            'light-bg': '#f8fafc', // Slate 50
+            'soft-gray': '#f1f5f9', // Slate 100
+            'body': '#475569', // Slate 600
+            'heading': '#0f172a' // Slate 900
+          },
+          fontFamily: {
+            'armstrong': ['Oswald', 'sans-serif'],
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+           borderRadius: {
+              '4xl': '2rem',
+              '5xl': '3rem',
+           },
+           animation: {
+             'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+           },
+           keyframes: {
+             fadeInUp: {
+               '0%': { opacity: '0', transform: 'translateY(10px)' },
+               '100%': { opacity: '1', transform: 'translateY(0)' },
+             },
+           }
+        }
+      }
+    }
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        /* PERFORMANCE OPTIMIZATION: Removed expensive SVG noise texture */
+        background-color: #f1f5f9; /* soft-gray */
+      }
+
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #e2e8f0; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #0f172a; }
+
+      /* PERFORMANCE: Prevent layout shifts from images loading */
+      img {
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: attr(width) / attr(height);
+      }
+
+      /* Animação de revelação na rolagem - REVAMPED FOR PERFORMANCE */
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform, opacity;
+      }
+      .scroll-reveal.is-revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Animação de texto cinético (stagger) - REVAMPED FOR PERFORMANCE */
+      .kinetic-text-reveal > span {
+          display: inline-block;
+          overflow: hidden;
+      }
+      .kinetic-text-reveal > span > span {
+          display: inline-block;
+          transform: translateY(100%);
+          opacity: 0;
+          transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s;
+          will-change: transform, opacity;
+      }
+      .is-revealed .kinetic-text-reveal > span > span {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Estilo minimalista para formulários */
+      .minimal-input {
+        background-color: transparent;
+        border: none;
+        border-bottom: 2px solid #cbd5e1; /* slate-300 */
+        border-radius: 0;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 0;
+        padding-right: 0;
+        transition: border-color 0.4s ease;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+      .minimal-input:focus {
+        outline: none;
+        box-shadow: none;
+        border-color: #0f172a; /* primary */
+      }
+      
+      /* Estilo para opções de dropdown para alinhar com o tema */
+      .minimal-input option {
+        background: #f8fafc; /* light-bg */
+        color: #0f172a; /* primary */
+        font-family: 'Poppins', sans-serif;
+      }
+
+      /* Custom Select Dropdown - REVAMPED */
+      .select-wrapper {
+        position: relative;
+      }
+      .select-wrapper .minimal-input {
+        padding-right: 2rem; /* Make space for the icon */
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%2364748b'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3e%3c/svg%3e");
+        background-position: right 0rem center;
+        background-repeat: no-repeat;
+        background-size: 1.25em 1.25em;
+      }
+      .select-wrapper .minimal-input:focus {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%230f172a'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3e%3c/svg%3e");
+      }
+      
+      /* Deprecated old styling */
+      .select-wrapper::after,
+      .select-wrapper:has(.minimal-input:focus)::after {
+         display: none; 
+      }
+
+
+      /* Animated form label */
+      .input-group {
+        position: relative;
+      }
+      .animated-label {
+        position: absolute;
+        top: 0.5rem;
+        left: 0;
+        color: #64748b; /* slate-500 */
+        pointer-events: none;
+        transition: all 0.3s ease;
+      }
+      .minimal-input:focus + .animated-label,
+      .minimal-input:not(:placeholder-shown) + .animated-label,
+      .minimal-input:valid + .animated-label {
+        top: -1.25rem;
+        font-size: 0.875rem;
+        color: #0f172a; /* primary */
+      }
+
+
+      /* Slick Carousel Customization */
+      .slick-dots li button:before { font-size: 10px; color: #0f172a; opacity: 0.3; }
+      .slick-dots li.slick-active button:before { color: #0f172a; opacity: 1; }
+      .slick-prev:before, .slick-next:before { font-size: 24px; color: #0f172a; }
+      
+      /* Modern Shimmer Hover Effect */
+      @keyframes shimmer {
+        0% { transform: translateX(-100%) skewX(-25deg); }
+        100% { transform: translateX(200%) skewX(-25deg); }
+      }
+
+      .shimmer-effect {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        will-change: transform; /* PERFORMANCE BOOST */
+      }
+
+      .shimmer-effect::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .shimmer-effect:hover::after {
+        opacity: 1;
+        animation: shimmer 1s ease;
+      }
+      
+      /* Image grayscale/artistic hover effect - INVERTED */
+      .artistic-hover {
+        transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        filter: saturate(0) brightness(1.05);
+        will-change: filter; /* PERFORMANCE BOOST */
+      }
+      .artistic-hover:hover {
+        filter: saturate(1) brightness(1);
+      }
+      
+      /* Refined Chatbot Glassmorphism */
+      .chatbot-glass {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^6.23.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-icons/fa": "https://aistudiocdn.com/react-icons@^5.2.1/fa",
+    "react-icons/": "https://aistudiocdn.com/react-icons@^5.5.0/",
+    "react-slick": "https://aistudiocdn.com/react-slick@^0.30.2",
+    "slick-carousel": "https://aistudiocdn.com/slick-carousel@^1.8.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-soft-gray font-poppins text-body">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
